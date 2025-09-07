@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match modern design brief with cyan and pink accents */
+  --background: #ffffff; /* White background for modern clean look */
+  --foreground: #1f2937; /* Dark gray for primary text */
+  --card: #f8fafc; /* Very light gray for card backgrounds */
+  --card-foreground: #1f2937; /* Dark gray text on cards */
+  --popover: #ffffff; /* White background for popovers */
+  --popover-foreground: #1f2937; /* Dark gray text on popovers */
+  --primary: #0891b2; /* Cyan-600 for primary actions */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #ec4899; /* Pink for secondary actions */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #f1f5f9; /* Light gray for muted backgrounds */
+  --muted-foreground: #64748b; /* Medium gray for muted text */
+  --accent: #ec4899; /* Pink for highlights and accents */
+  --accent-foreground: #ffffff; /* White text on accents */
+  --destructive: #dc2626; /* Red for destructive actions */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #e2e8f0; /* Light gray borders */
+  --input: #f8fafc; /* Light gray input backgrounds */
+  --ring: rgba(8, 145, 178, 0.2); /* Cyan focus ring */
+  --chart-1: #0891b2; /* Cyan for charts */
+  --chart-2: #ec4899; /* Pink */
+  --chart-3: #1f2937; /* Dark gray */
+  --chart-4: #64748b; /* Medium gray */
+  --chart-5: #f1f5f9; /* Light gray */
+  --radius: 0.75rem; /* Slightly larger radius for modern look */
+  --sidebar: #ffffff; /* White sidebar */
+  --sidebar-foreground: #1f2937; /* Dark gray sidebar text */
+  --sidebar-primary: #0891b2; /* Cyan sidebar elements */
+  --sidebar-primary-foreground: #ffffff; /* White text */
+  --sidebar-accent: #ec4899; /* Pink accent */
+  --sidebar-accent-foreground: #ffffff; /* White text on accents */
+  --sidebar-border: #e2e8f0; /* Light gray sidebar border */
+  --sidebar-ring: rgba(8, 145, 178, 0.2); /* Cyan focus ring */
+}
+
+.dark {
+  /* Dark mode with sophisticated dark theme */
+  --background: #0f172a; /* Very dark blue-gray */
+  --foreground: #f8fafc; /* Light gray text */
+  --card: #1e293b; /* Dark blue-gray for cards */
+  --card-foreground: #f8fafc; /* Light gray text on cards */
+  --popover: #1e293b; /* Dark background for popovers */
+  --popover-foreground: #f8fafc; /* Light gray text on popovers */
+  --primary: #0ea5e9; /* Brighter cyan for dark mode */
+  --primary-foreground: #0f172a; /* Dark text on primary */
+  --secondary: #f472b6; /* Brighter pink for dark mode */
+  --secondary-foreground: #0f172a; /* Dark text on secondary */
+  --muted: #334155; /* Medium dark gray */
+  --muted-foreground: #94a3b8; /* Light gray for muted text */
+  --accent: #f472b6; /* Bright pink for highlights */
+  --accent-foreground: #0f172a; /* Dark text on accents */
+  --destructive: #ef4444; /* Bright red for destructive actions */
+  --destructive-foreground: #f8fafc; /* Light text on destructive */
+  --border: #334155; /* Medium dark gray borders */
+  --input: #1e293b; /* Dark input backgrounds */
+  --ring: rgba(14, 165, 233, 0.3); /* Bright cyan focus ring */
+  --chart-1: #0ea5e9; /* Bright cyan */
+  --chart-2: #f472b6; /* Bright pink */
+  --chart-3: #f8fafc; /* Light gray */
+  --chart-4: #94a3b8; /* Medium light gray */
+  --chart-5: #334155; /* Medium dark gray */
+  --sidebar: #0f172a; /* Very dark sidebar */
+  --sidebar-foreground: #f8fafc; /* Light sidebar text */
+  --sidebar-primary: #1e293b; /* Dark sidebar elements */
+  --sidebar-primary-foreground: #0ea5e9; /* Cyan text */
+  --sidebar-accent: #f472b6; /* Pink accent */
+  --sidebar-accent-foreground: #0f172a; /* Dark text on accents */
+  --sidebar-border: #334155; /* Medium dark gray sidebar border */
+  --sidebar-ring: rgba(14, 165, 233, 0.3); /* Bright cyan focus ring */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added custom animations for modern interactions */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(8, 145, 178, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(8, 145, 178, 0.5);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
